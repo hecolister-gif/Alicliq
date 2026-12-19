@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 esc = html.escape
+BUTTON_TEXT = "Shop now on AliExpress"
 
 
 def slugify(text):
@@ -126,7 +127,7 @@ def card(p, prefix):
 <a class="thumb" href="{prefix}product/{p['slug']}/">{img}</a>
 <div class="body"><a class="cat" href="{prefix}category/{p['cslug']}/">{esc(p['category'])}</a>
 <h3><a href="{prefix}product/{p['slug']}/">{esc(p['title'])}</a></h3>{price}
-<a class="btn" href="{esc(p['link'])}" target="_blank" rel="sponsored nofollow noopener">Check price on AliExpress</a></div></article>"""
+<a class="btn" href="{esc(p['link'])}" target="_blank" rel="sponsored nofollow noopener">{BUTTON_TEXT}</a></div></article>"""
 
 
 def write(rel, content):
@@ -136,7 +137,9 @@ def write(rel, content):
 
 
 def main():
+    global BUTTON_TEXT
     cfg = load_config()
+    BUTTON_TEXT = esc(cfg.get("button_text") or BUTTON_TEXT)
     products, warnings = load_products()
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -178,7 +181,7 @@ document.querySelectorAll('.card').forEach(function(c){c.style.display=c.dataset
         b = (f'<div class="product"><div class="pic">{img}</div><div>'
              f'<a class="cat" href="../../category/{p["cslug"]}/">{esc(p["category"])}</a>'
              f'<h1>{esc(p["title"])}</h1>{price}{desc}'
-             f'<a class="btn" href="{esc(p["link"])}" target="_blank" rel="sponsored nofollow noopener">Check price on AliExpress</a>'
+             f'<a class="btn" href="{esc(p["link"])}" target="_blank" rel="sponsored nofollow noopener">{BUTTON_TEXT}</a>'
              f'<p class="small">Prices and availability change. The final price is shown on AliExpress.</p></div></div>{rel_html}')
         write(f"product/{p['slug']}/index.html",
               layout(cfg, p["title"], p["description"] or p["title"], b, "../../", f"/product/{p['slug']}/"))
