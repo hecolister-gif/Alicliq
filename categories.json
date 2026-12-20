@@ -1,0 +1,74 @@
+{
+  "Cables": {
+    "intro": "The cable decides how fast and how safely your phone charges. Match it to your charger and your device.",
+    "tips": [
+      "Check the wattage rating (such as 60W, 100W or 240W) and match it to what your charger and device support.",
+      "Check which connector your phone or laptop uses before buying: USB-C, Lightning or micro-USB.",
+      "A braided or reinforced cable lasts longer if it is bent often.",
+      "1 to 2 metres is enough for most beds and desks."
+    ]
+  },
+  "Chargers": {
+    "intro": "A good charger cuts charging time and can power more than one device.",
+    "tips": [
+      "Look for the wattage your phone supports. A higher-watt charger is fine, because a device only draws what it needs.",
+      "GaN chargers are usually smaller and run cooler than older chargers of the same wattage.",
+      "Count the ports if you charge more than one device at a time.",
+      "Check that the plug type fits your sockets (EU, UK or US) or that you have an adapter."
+    ]
+  },
+  "Power Banks": {
+    "intro": "A power bank keeps your phone alive during power cuts and long days out.",
+    "tips": [
+      "Capacity is shown in mAh. A 10,000mAh bank gives roughly two charges for many phones, because some energy is lost in conversion.",
+      "Check for fast-charge support such as PD or QC if your phone charges fast.",
+      "Pick a model with two or more ports if you share it.",
+      "10,000 to 20,000mAh suits most people. Bigger banks are heavier."
+    ]
+  },
+  "Earbuds & Audio": {
+    "intro": "Earbuds are an everyday buy. Comfort and battery life matter more than the spec sheet.",
+    "tips": [
+      "Look for Bluetooth 5.0 or newer for a steadier connection.",
+      "Check battery life both for the earbuds and with the charging case.",
+      "Choose a model that comes with several ear tip sizes for a better fit.",
+      "If you take many calls, check that the earbuds have a microphone."
+    ]
+  },
+  "Smartwatches": {
+    "intro": "A smartwatch should work with your phone and last more than a day on a charge.",
+    "tips": [
+      "Check that it works with your phone, Android or iPhone.",
+      "Check battery life in days.",
+      "Look for a water resistance rating if you want to wear it in rain or while exercising.",
+      "Choose the features you will really use, such as heart rate, steps or notifications."
+    ]
+  },
+  "Phone Cases & Protection": {
+    "intro": "A case and a screen protector are the cheapest way to protect a phone.",
+    "tips": [
+      "Match the exact phone model, because camera and button cut-outs differ.",
+      "Look for raised edges around the screen and camera.",
+      "Tempered glass screen protectors resist scratches better than plastic film.",
+      "Clear cases can turn yellow over time."
+    ]
+  },
+  "Creator Gear": {
+    "intro": "Ring lights, tripods and microphones help phone videos look and sound better.",
+    "tips": [
+      "Check that the tripod holder fits your phone and that the tripod is tall enough.",
+      "Look for a ring light with adjustable brightness.",
+      "For a microphone, match the connector to your phone: 3.5mm, USB-C or Lightning.",
+      "Small and light gear is easier to carry around."
+    ]
+  },
+  "Lights & Lamps": {
+    "intro": "Rechargeable lamps give light during power cuts without needing fuel.",
+    "tips": [
+      "Check how many hours the battery lasts on one charge.",
+      "Look for USB charging so you can use a power bank or any phone charger.",
+      "Check the brightness settings, so you can save battery.",
+      "Some lamps can charge a phone, so check if you want that."
+    ]
+  }
+}

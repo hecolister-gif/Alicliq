@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 esc = html.escape
 BUTTON_TEXT = "Shop now on AliExpress"
+GUIDES = {}
 
 
 def slugify(text):
@@ -53,7 +54,7 @@ def load_products():
             products.append({
                 "title": title, "image": row.get("image", ""), "price": row.get("price", ""),
                 "link": link, "category": cat, "cslug": slugify(cat),
-                "description": row.get("description", ""), "slug": slug,
+                "description": row.get("description", ""), "best_for": row.get("best_for", ""), "slug": slug,
             })
     return products, warnings
 
@@ -91,6 +92,8 @@ nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-size:.95rem}
 .product .pic img{width:100%;height:100%;object-fit:cover}
 .small{font-size:.82rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);background:var(--card);padding:20px 0;margin-top:20px;font-size:.85rem;color:var(--muted)}
+.guide h2{font-size:1rem;margin:14px 0 4px}
+.tips{margin:0;padding-left:1.2em}
 .page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:24px 0}
 @media(max-width:700px){.product{grid-template-columns:1fr}}
 """
@@ -130,6 +133,15 @@ def card(p, prefix):
 <a class="btn" href="{esc(p['link'])}" target="_blank" rel="sponsored nofollow noopener">{BUTTON_TEXT}</a></div></article>"""
 
 
+def render_guide(name):
+    g = GUIDES.get(name)
+    if not g:
+        return ""
+    tips = "".join(f"<li>{esc(t)}</li>" for t in g.get("tips", []))
+    tips_html = f'<h2>What to look for</h2><ul class="tips">{tips}</ul>' if tips else ""
+    return f'<div class="page guide"><p>{esc(g.get("intro", ""))}</p>{tips_html}</div>'
+
+
 def write(rel, content):
     path = DIST / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -137,8 +149,10 @@ def write(rel, content):
 
 
 def main():
-    global BUTTON_TEXT
+    global BUTTON_TEXT, GUIDES
     cfg = load_config()
+    gp = ROOT / "categories.json"
+    GUIDES = json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else {}
     BUTTON_TEXT = esc(cfg.get("button_text") or BUTTON_TEXT)
     products, warnings = load_products()
     if DIST.exists():
@@ -166,7 +180,7 @@ document.querySelectorAll('.card').forEach(function(c){c.style.display=c.dataset
     # Categories
     for s, c in cats.items():
         g = "".join(card(p, "../../") for p in c["items"])
-        b = f'<section class="hero"><h1>{esc(c["name"])}</h1></section><div class="grid">{g}</div>'
+        b = f'<section class="hero"><h1>{esc(c["name"])}</h1></section>{render_guide(c["name"])}<div class="grid">{g}</div>'
         write(f"category/{s}/index.html",
               layout(cfg, c["name"], f"{c['name']} picks from {cfg['site_name']}", b, "../../", f"/category/{s}/"))
 
@@ -178,9 +192,10 @@ document.querySelectorAll('.card').forEach(function(c){c.style.display=c.dataset
                if p["image"] else '<div class="ph">&#128241;</div>')
         price = f'<p class="price">{esc(p["price"])}</p>' if p["price"] else ""
         desc = f'<p>{esc(p["description"])}</p>' if p["description"] else ""
+        best = f'<p><strong>Best for:</strong> {esc(p["best_for"])}</p>' if p["best_for"] else ""
         b = (f'<div class="product"><div class="pic">{img}</div><div>'
              f'<a class="cat" href="../../category/{p["cslug"]}/">{esc(p["category"])}</a>'
-             f'<h1>{esc(p["title"])}</h1>{price}{desc}'
+             f'<h1>{esc(p["title"])}</h1>{price}{desc}{best}'
              f'<a class="btn" href="{esc(p["link"])}" target="_blank" rel="sponsored nofollow noopener">{BUTTON_TEXT}</a>'
              f'<p class="small">Prices and availability change. The final price is shown on AliExpress.</p></div></div>{rel_html}')
         write(f"product/{p['slug']}/index.html",
