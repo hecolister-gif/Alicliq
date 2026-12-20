@@ -70,5 +70,14 @@
       "Check the brightness settings, so you can save battery.",
       "Some lamps can charge a phone, so check if you want that."
     ]
+  },
+  "Repair Tools": {
+    "intro": "A small screwdriver set covers most phone and gadget repairs, from opening a case to replacing a battery.",
+    "tips": [
+      "Check which bit types you need. Phillips and flat heads cover many devices, and iPhones use Pentalobe screws.",
+      "Magnetic tips make tiny screws easier to handle.",
+      "A storage case keeps small bits from getting lost.",
+      "Opening a device can void its warranty, so check before you start."
+    ]
   }
 }
