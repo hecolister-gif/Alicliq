@@ -226,7 +226,7 @@ document.querySelectorAll('.card').forEach(function(c){c.style.display=c.dataset
     write("about/index.html", layout(cfg, "About", f"About {cfg['site_name']}",
           f'<div class="page"><h1>About {name}</h1>'
           f'<p>{name} is a small independent site that collects popular phone and tech accessories from AliExpress: '
-          f'chargers, cables, power banks, earbuds, smartwatches, creator gear and repair tools.</p>'
+          f'chargers, cables, power banks, earbuds, smartwatches, creator gear, repair tools and a few home essentials.</p>'
           f'<h2>How we pick products</h2>'
           f'<p>We browse the AliExpress affiliate catalogue and prefer products with a lot of sales and a high share of positive feedback. '
           f'We group them by category and add short buying guides, so it is easier to know what to look for.</p>'

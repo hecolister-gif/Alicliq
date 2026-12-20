@@ -79,5 +79,14 @@
       "A storage case keeps small bits from getting lost.",
       "Opening a device can void its warranty, so check before you start."
     ]
+  },
+  "Home Essentials": {
+    "intro": "Small, low-cost items that make a home more comfortable, from cooling to kitchen tools and mosquito protection.",
+    "tips": [
+      "Measure your window, door or wall before buying a screen, curtain or clock.",
+      "For USB-powered gadgets, check the power rating and that your charger or power bank can supply it.",
+      "For kitchen tools, look for stainless steel, which lasts longer and is easier to clean.",
+      "A small cooling fan cools the air close to you. It does not replace an air conditioner."
+    ]
   }
 }
