@@ -54,7 +54,7 @@ def load_products():
             products.append({
                 "title": title, "image": row.get("image", ""), "price": row.get("price", ""),
                 "link": link, "category": cat, "cslug": slugify(cat),
-                "description": row.get("description", ""), "best_for": row.get("best_for", ""), "slug": slug,
+                "description": row.get("description", ""), "best_for": row.get("best_for", ""), "why": row.get("why_picked", ""), "slug": slug,
             })
     return products, warnings
 
@@ -94,6 +94,8 @@ nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-size:.95rem}
 footer{border-top:1px solid var(--line);background:var(--card);padding:20px 0;margin-top:20px;font-size:.85rem;color:var(--muted)}
 .guide h2{font-size:1rem;margin:14px 0 4px}
 .tips{margin:0;padding-left:1.2em}
+.why{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
+.why p{margin:4px 0 0}
 .page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:24px 0}
 @media(max-width:700px){.product{grid-template-columns:1fr}}
 """
@@ -113,7 +115,7 @@ def layout(cfg, title, desc, body, prefix, path):
 </head><body>
 <div class="notice"><div class="wrap">Affiliate disclosure: we earn a commission if you buy through our links, at no extra cost to you.</div></div>
 <header><div class="wrap"><a class="logo" href="{prefix}">{esc(cfg['site_name'])}</a>
-<nav><a href="{prefix}">Home</a><a href="{prefix}disclosure/">Disclosure</a><a href="{prefix}privacy/">Privacy</a></nav></div></header>
+<nav><a href="{prefix}">Home</a><a href="{prefix}about/">About</a><a href="{prefix}disclosure/">Disclosure</a><a href="{prefix}privacy/">Privacy</a></nav></div></header>
 <main class="wrap">{body}</main>
 <footer><div class="wrap">
 <p>&copy; {year} {esc(cfg['site_name'])}. {esc(cfg.get('price_note', ''))}</p>
@@ -140,6 +142,12 @@ def render_guide(name):
     tips = "".join(f"<li>{esc(t)}</li>" for t in g.get("tips", []))
     tips_html = f'<h2>What to look for</h2><ul class="tips">{tips}</ul>' if tips else ""
     return f'<div class="page guide"><p>{esc(g.get("intro", ""))}</p>{tips_html}</div>'
+
+
+def why_html(p):
+    if not p["why"]:
+        return ""
+    return f'<div class="why"><strong>Why we picked it</strong><p>{esc(p["why"])}</p></div>'
 
 
 def write(rel, content):
@@ -195,7 +203,7 @@ document.querySelectorAll('.card').forEach(function(c){c.style.display=c.dataset
         best = f'<p><strong>Best for:</strong> {esc(p["best_for"])}</p>' if p["best_for"] else ""
         b = (f'<div class="product"><div class="pic">{img}</div><div>'
              f'<a class="cat" href="../../category/{p["cslug"]}/">{esc(p["category"])}</a>'
-             f'<h1>{esc(p["title"])}</h1>{price}{desc}{best}'
+             f'<h1>{esc(p["title"])}</h1>{price}{desc}{best}{why_html(p)}'
              f'<a class="btn" href="{esc(p["link"])}" target="_blank" rel="sponsored nofollow noopener">{BUTTON_TEXT}</a>'
              f'<p class="small">Prices and availability change. The final price is shown on AliExpress.</p></div></div>{rel_html}')
         write(f"product/{p['slug']}/index.html",
@@ -215,8 +223,22 @@ document.querySelectorAll('.card').forEach(function(c){c.style.display=c.dataset
           f'referrals. If analytics or ads are added to this site later, this page will be updated.{contact}</p></div>', "../", "/privacy/"))
 
     # SEO files
+    write("about/index.html", layout(cfg, "About", f"About {cfg['site_name']}",
+          f'<div class="page"><h1>About {name}</h1>'
+          f'<p>{name} is a small independent site that collects popular phone and tech accessories from AliExpress: '
+          f'chargers, cables, power banks, earbuds, smartwatches, creator gear and repair tools.</p>'
+          f'<h2>How we pick products</h2>'
+          f'<p>We browse the AliExpress affiliate catalogue and prefer products with a lot of sales and a high share of positive feedback. '
+          f'We group them by category and add short buying guides, so it is easier to know what to look for.</p>'
+          f'<h2>What to know before you buy</h2>'
+          f'<p>We do not sell anything ourselves. When you tap Shop now, you go to AliExpress, where you pay and where delivery happens. '
+          f'We earn a small commission from AliExpress at no extra cost to you. We have not tested every product, '
+          f'so read the reviews, check the seller rating and the delivery time on AliExpress before you order. '
+          f'Prices and stock change often, and the final price is always the one shown on AliExpress.</p>'
+          f'<p>See our <a href="../disclosure/">affiliate disclosure</a> for more.{contact}</p></div>', "../", "/about/"))
+
     if cfg["base_url"]:
-        urls = ["/", "/disclosure/", "/privacy/"] + [f"/category/{s}/" for s in cats] + [f"/product/{p['slug']}/" for p in products]
+        urls = ["/", "/about/", "/disclosure/", "/privacy/"] + [f"/category/{s}/" for s in cats] + [f"/product/{p['slug']}/" for p in products]
         today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         sm = "".join(f"<url><loc>{esc(cfg['base_url'] + u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
         write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
