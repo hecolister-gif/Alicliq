@@ -27,7 +27,7 @@ def slugify(text):
 
 def load_config():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-    env_url = os.environ.get("SITE_URL", "").strip()
+    env_url = (os.environ.get("SITE_URL") or os.environ.get("URL") or "").strip()
     cfg["base_url"] = (env_url or cfg.get("base_url", "")).rstrip("/")
     return cfg
 
